@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Climate AI Analytics Dashboard</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loader Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>Initializing Climate AI Engine...</p>
+        </div>
+    </div>
+
+    <!-- Animated Background Particles -->
+    <div class="background-particles">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-mark">AI</div>
+                <div class="logo-text">
+                    <span class="logo-title">Climate AI Analytics</span>
+                    <span class="logo-subtitle">Azure · Power BI · Copilot</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" data-target="overview">Overview</a>
+                <a href="#temperature" class="nav-link" data-target="temperature">Temperature Trends</a>
+                <a href="#rainfall" class="nav-link" data-target="rainfall">Rainfall Analysis</a>
+                <a href="#air-quality" class="nav-link" data-target="air-quality">Air Quality</a>
+                <a href="#country-forecast" class="nav-link" data-target="country-forecast">Country Forecast</a>
+                <a href="#ml-predictions" class="nav-link" data-target="ml-predictions">ML Predictions</a>
+                <a href="#anomaly-detection" class="nav-link" data-target="anomaly-detection">Anomaly Detection</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navbar -->
+            <header class="topbar">
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="topbar-left">
+                    <h1 class="project-title">Climate Change Analytics Dashboard</h1>
+                    <p class="project-subtitle">AI/ML Insights Powered by Microsoft Azure, Power BI &amp; Copilot</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="theme-toggle" id="themeToggle" title="Toggle light / dark mode">
+                        <span class="toggle-label">Dark</span>
+                        <div class="toggle-switch">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+
+                    <div class="datetime">
+                        <span id="dateTimeLabel">Loading time...</span>
+                    </div>
+
+                    <button id="authToggleBtn" class="btn ghost-btn topbar-auth-btn">
+                        <span id="authToggleLabel">Sign in</span>
+                    </button>
+
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar guest" id="userAvatar" aria-label="User avatar"></div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Guest</span>
+                            <span class="user-role" id="userRole">Not signed in</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <!-- Overview & KPI Cards -->
+                <section class="dashboard-section" id="overview">
+                    <div class="section-header">
+                        <h2>Overview</h2>
+                        <p>Real-time climate intelligence with AI-driven analytics and anomaly detection.</p>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <!-- KPI: Global Avg Temperature -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon kpi-icon-temp"></div>
+                                <span class="kpi-label">Global Avg Temperature</span>
+                            </div>
+                            <div class="kpi-value-container">
+                                <span class="kpi-value" data-target="1.25" data-decimals="2">0</span>
+                                <span class="kpi-unit">°C above baseline</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend positive">+0.3°C vs last decade</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI: Rainfall Index -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon kpi-icon-rain"></div>
+                                <span class="kpi-label">Rainfall Variability Index</span>
+                            </div>
+                            <div class="kpi-value-container">
+                                <span class="kpi-value" data-target="18.4" data-decimals="1">0</span>
+                                <span class="kpi-unit">%</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend negative">+5.2% anomalies</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI: AQI Level -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon kpi-icon-aqi"></div>
+                                <span class="kpi-label">Global AQI Level</span>
+                            </div>
+                            <div class="kpi-value-container">
+                                <span class="kpi-value" data-target="92" data-decimals="0">0</span>
+                                <span class="kpi-unit">AQI</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend warning">Moderate – 23% regions at risk</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI: CO2 Emission -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon kpi-icon-co2"></div>
+                                <span class="kpi-label">CO₂ Emissions</span>
+                            </div>
+                            <div class="kpi-value-container">
+                                <span class="kpi-value" data-target="36.7" data-decimals="1">0</span>
+                                <span class="kpi-unit">Gt per year</span>
+                            </div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend positive">+1.8% YoY growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Temperature Trends -->
+                <section class="dashboard-section" id="temperature">
+                    <div class="section-header">
+                        <h2>Temperature Trends (2000–2025)</h2>
+                        <p>Machine learning-smoothed global surface temperature anomalies.</p>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span>Global Temperature Anomaly</span>
+                            <span class="chart-meta">Source: Simulated Azure ML pipeline</span>
+                        </div>
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Rainfall Analysis -->
+                <section class="dashboard-section" id="rainfall">
+                    <div class="section-header">
+                        <h2>Rainfall Analysis</h2>
+                        <p>Year-on-year rainfall variability and extreme precipitation events.</p>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span>Annual Rainfall Index</span>
+                            <span class="chart-meta">Regional normalized rainfall deviation</span>
+                        </div>
+                        <canvas id="rainChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Air Quality -->
+                <section class="dashboard-section" id="air-quality">
+                    <div class="section-header">
+                        <h2>Air Quality Index (AQI)</h2>
+                        <p>Long-term urban AQI trend with anomaly-aware smoothing.</p>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span>Global Urban AQI Trend</span>
+                            <span class="chart-meta">Modeled from satellite &amp; ground sensors</span>
+                        </div>
+                        <canvas id="aqiChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Country Forecasts -->
+                <section class="dashboard-section" id="country-forecast">
+                    <div class="section-header">
+                        <h2>Country Forecast (25y + next 5y)</h2>
+                        <p>Select a country to view historical trend plus predicted values for all climate columns.</p>
+                    </div>
+                    <div class="country-forecast-controls">
+                        <label for="forecastCountrySelect">Country</label>
+                        <select id="forecastCountrySelect" aria-label="Select country for forecast">
+                            <option value="">Choose country</option>
+                        </select>
+                        <span id="forecastStatus" class="forecast-status">Start backend to load model predictions.</span>
+                    </div>
+                    <div class="forecast-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>Temperature Anomaly</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastTempChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>Rainfall</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastRainChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>AQI</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastAqiChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>CO2 Emissions</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastCo2Chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>Rainfall Variability Trend</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastRainVarChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>Arctic Ice Extent Trend</span>
+                                <span class="chart-meta">Historical + predicted</span>
+                            </div>
+                            <canvas id="forecastArcticChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ML Predictions & CO2 -->
+                <section class="dashboard-section" id="ml-predictions">
+                    <div class="section-header">
+                        <h2>ML Predictions &amp; Emissions Forecast</h2>
+                        <p>Next-year projections powered by Azure ML and Copilot-assisted modeling.</p>
+                    </div>
+
+                    <div class="ml-grid">
+                        <!-- ML Prediction Card -->
+                        <div class="ml-card">
+                            <div class="ml-header">
+                                <h3>Next-Year Temperature Prediction</h3>
+                                <span class="ml-badge">Azure ML Model v2.1</span>
+                            </div>
+
+                            <div class="ml-main">
+                                <div class="ml-metric">
+                                    <span class="ml-metric-label">Predicted Global Anomaly</span>
+                                    <span class="ml-metric-value">
+                                        <span id="predictedTemp">1.32</span>
+                                        <span class="ml-unit">°C</span>
+                                    </span>
+                                </div>
+
+                                <div class="ml-confidence">
+                                    <div class="ml-confidence-top">
+                                        <span>Model Confidence</span>
+                                        <span id="confidenceLabel">87%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="confidenceBar"></div>
+                                    </div>
+                                </div>
+
+                                <p class="ml-description">
+                                    Projection generated using ensembled gradient boosting models trained on historical
+                                    climate records, satellite feeds, and reanalysis datasets.
+                                </p>
+                            </div>
+
+                            <div class="ml-actions">
+                                <button id="runPredictionBtn" class="btn primary-btn">
+                                    Run Prediction
+                                </button>
+                                <button id="exportReportBtn" class="btn ghost-btn">
+                                    Export Report (PDF)
+                                </button>
+                                <span id="predictionStatus" class="ml-status">Model idle</span>
+                            </div>
+                        </div>
+
+                        <!-- CO2 Area Chart -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <span>CO₂ Emissions Projection</span>
+                                <span class="chart-meta">Gigatonnes of CO₂ – historical + forecast</span>
+                            </div>
+                            <canvas id="co2Chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Anomaly Detection -->
+                <section class="dashboard-section" id="anomaly-detection">
+                    <div class="section-header">
+                        <h2>Anomaly Detection Panel</h2>
+                        <p>AI-flagged climate anomalies across regions with associated risk scoring.</p>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-header">
+                            <span>Detected Climate Anomalies</span>
+                            <button id="refreshAnomaliesBtn" class="btn small-btn">
+                                Refresh Anomalies
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Location</th>
+                                        <th>Temperature Spike (°C)</th>
+                                        <th>Risk Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="anomalyTableBody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="table-footnote">
+                            Anomalies are simulated for demonstration. In production, these would be sourced from Azure Data
+                            Explorer + Power BI anomaly detection.
+                        </p>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <span class="footer-project">Internship Project · AI-Based Climate Monitoring System</span>
+                    <span class="footer-name">Developed by: <strong>Gajera Karan</strong></span>
+                    <span class="footer-role">Microsoft Elevate GTU Intern · SAL Institute of Technology</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-backdrop" id="authBackdrop" aria-hidden="true">
+        <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="Authentication">
+            <div class="auth-shell">
+                <section class="auth-brand" aria-label="Climate AI branding">
+                    <div class="auth-brand-mark">CA</div>
+                    <h2>Climate AI Analytics</h2>
+                    <p class="auth-brand-copy">
+                        Sign in to sync predictions, anomaly reviews, and your personalised dashboard state.
+                    </p>
+                    <ul class="auth-bullets">
+                        <li>Secure session + local demo token</li>
+                        <li>Saved ML prediction runs</li>
+                        <li>Faster exports &amp; reports</li>
+                    </ul>
+                </section>
+
+                <section class="auth-panel" aria-label="Sign in panel">
+                    <div class="auth-header">
+                        <div class="auth-title-block">
+                            <h3 id="authHeading">Welcome back</h3>
+                            <p id="authSubheading">Use your email to continue.</p>
+                        </div>
+                        <button class="auth-close-btn" id="authCloseBtn" aria-label="Close authentication panel">×</button>
+                    </div>
+
+                    <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+                        <button class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Login</button>
+                        <button class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Register</button>
+                    </div>
+
+                    <div class="auth-body">
+                        <div class="auth-providers" aria-label="Provider sign in (demo)">
+                            <button type="button" class="btn ghost-btn auth-provider-btn" disabled>Continue with Microsoft</button>
+                            <button type="button" class="btn ghost-btn auth-provider-btn" disabled>Continue with Google</button>
+                        </div>
+                        <div class="auth-divider"><span>or</span></div>
+
+                        <form id="loginForm" class="auth-form active" novalidate>
+                            <div class="auth-field">
+                                <label for="loginEmail">Email</label>
+                                <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email" />
+                            </div>
+
+                            <div class="auth-field auth-field-password">
+                                <label for="loginPassword">Password</label>
+                                <div class="auth-input-row">
+                                    <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password" />
+                                    <button type="button" class="auth-icon-btn" id="loginPwToggle" aria-label="Show password">Show</button>
+                                </div>
+                            </div>
+
+                            <div class="auth-row">
+                                <label class="auth-check">
+                                    <input type="checkbox" id="rememberMe" />
+                                    <span>Remember me</span>
+                                </label>
+                                <button type="button" class="auth-link" id="forgotPwBtn">Forgot password?</button>
+                            </div>
+
+                            <button type="submit" class="btn primary-btn auth-submit-btn" id="loginSubmitBtn">Sign in</button>
+                        </form>
+
+                        <form id="registerForm" class="auth-form" novalidate>
+                            <div class="auth-field">
+                                <label for="registerName">Full name</label>
+                                <input type="text" id="registerName" required placeholder="Your name" autocomplete="name" />
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="registerEmail">Email</label>
+                                <input type="email" id="registerEmail" required placeholder="you@example.com" autocomplete="email" />
+                            </div>
+
+                            <div class="auth-field auth-field-password">
+                                <label for="registerPassword">Password</label>
+                                <div class="auth-input-row">
+                                    <input type="password" id="registerPassword" required placeholder="Create a password (min 6)" autocomplete="new-password" />
+                                    <button type="button" class="auth-icon-btn" id="registerPwToggle" aria-label="Show password">Show</button>
+                                </div>
+                            </div>
+
+                            <p class="auth-legal">
+                                By creating an account you agree to this demo project's terms and privacy policy.
+                            </p>
+
+                            <button type="submit" class="btn primary-btn auth-submit-btn" id="registerSubmitBtn">Create account</button>
+                        </form>
+
+                        <div class="auth-status" id="authStatus" aria-live="polite"></div>
+                        <button type="button" class="auth-guest-btn" id="continueGuestBtn">Continue as guest</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Script -->
+    <script src="script.js"></script>
+</body>
+</html>
+
